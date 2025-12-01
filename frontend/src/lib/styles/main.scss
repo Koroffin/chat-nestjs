@@ -1,0 +1,204 @@
+// =============================================================================
+// Main SCSS Entry Point
+// =============================================================================
+// Global styles and imports for the SvelteKit application
+// Import this file in the root layout (+layout.svelte) to apply styles globally
+
+// Import variables and mixins using @use (modern SCSS syntax)
+// Variables and mixins are available in component styles via @use
+@use './variables' as *;
+@use './mixins';
+
+// =============================================================================
+// Global Reset and Base Styles
+// =============================================================================
+
+// Box sizing reset for more predictable layouts
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Remove default margin and padding
+* {
+  margin: 0;
+  padding: 0;
+}
+
+// Body defaults
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+    Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.6;
+  color: $color-text-base;
+  background-color: $color-bg-base;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Improve text rendering
+body,
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+// Remove default button styles
+button {
+  font: inherit;
+}
+
+// Improve media defaults
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// Remove default list styles
+ul,
+ol {
+  list-style: none;
+}
+
+// Improve form element defaults
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+// Improve link accessibility
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+// =============================================================================
+// Global Typography
+// =============================================================================
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: $spacing-heading-margin;
+}
+
+// =============================================================================
+// Accessibility Improvements
+// =============================================================================
+
+// Improve focus visibility for keyboard navigation
+:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+// Screen reader only content
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.form-container {
+  max-width: $container-max-width;
+  margin: $spacing-container-margin;
+  padding: $spacing-container-padding;
+}
+
+.form-group {
+  margin-bottom: $spacing-form-group;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: $spacing-label-margin;
+  font-weight: $font-weight-medium;
+}
+.form-input {
+  width: 100%;
+  padding: $spacing-input-padding;
+  border: $border-width solid $color-border;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  box-sizing: border-box;
+
+  &[aria-invalid='true'] {
+    border-color: $color-error;
+  }
+
+  &:disabled {
+    background-color: $color-disabled-bg;
+    cursor: not-allowed;
+  }
+}
+.error {
+  display: block;
+  color: $color-error;
+  font-size: $font-size-small;
+  margin-top: $spacing-error-margin;
+}
+.error-message {
+  @include mixins.message-box(error);
+}
+.success-message {
+  @include mixins.message-box(success);
+}
+.form-button {
+  width: 100%;
+  padding: $spacing-button-padding;
+  background-color: $color-primary;
+  color: $color-white;
+  border: none;
+  border-radius: $border-radius;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: background-color $transition-speed;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-hover;
+  }
+
+  &:disabled {
+    background-color: $color-disabled;
+    cursor: not-allowed;
+  }
+}
+.nav-link {
+  text-align: center;
+  margin-top: $spacing-link-margin;
+  color: $color-text-muted;
+
+  a {
+    color: $color-primary;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

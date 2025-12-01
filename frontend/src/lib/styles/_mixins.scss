@@ -1,0 +1,24 @@
+@use './variables' as *;
+
+// =============================================================================
+// Message Box Mixin
+// =============================================================================
+// Creates styled message boxes for error and success states
+// @param {string} $type - Either 'error' or 'success'
+
+@mixin message-box($type) {
+  padding: $spacing-message-padding;
+  border-radius: $border-radius;
+  margin-bottom: $spacing-message-margin;
+  border: $border-width solid;
+
+  @if $type == 'error' {
+    background-color: $color-error-bg;
+    color: $color-error-text;
+    border-color: $color-error-border;
+  } @else if $type == 'success' {
+    background-color: $color-success-bg;
+    color: $color-success-text;
+    border-color: $color-success-border;
+  }
+}

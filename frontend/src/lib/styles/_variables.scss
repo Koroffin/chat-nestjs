@@ -1,0 +1,61 @@
+// Primary colors (buttons, links)
+$color-primary: #007bff;
+$color-primary-hover: #0056b3;
+
+// Error state colors
+$color-error: #dc3545;
+$color-error-bg: #f8d7da;
+$color-error-text: #721c24;
+$color-error-border: #f5c6cb;
+
+// Success state colors
+$color-success-bg: #d4edda;
+$color-success-text: #155724;
+$color-success-border: #c3e6cb;
+
+// Neutral colors
+$color-border: #ccc;
+$color-text-muted: #666;
+$color-disabled-bg: #f5f5f5;
+$color-disabled: #6c757d;
+$color-white: white;
+
+// Base colors (body, text, backgrounds)
+$color-text-base: #333;
+$color-bg-base: #fff;
+
+// Container spacing
+$spacing-container-padding: 2rem;
+$spacing-container-margin: 2rem auto;
+
+// Form element spacing
+$spacing-form-group: 1.5rem;
+$spacing-input-padding: 0.5rem;
+$spacing-button-padding: 0.75rem;
+$spacing-label-margin: 0.5rem;
+
+// Message box spacing
+$spacing-message-padding: 1rem;
+$spacing-message-margin: 1rem;
+
+// Heading spacing
+$spacing-heading-margin: 2rem;
+
+// Small spacing
+$spacing-error-margin: 0.25rem;
+$spacing-link-margin: 1.5rem;
+
+// Font sizes
+$font-size-base: 1rem;
+$font-size-small: 0.875rem;
+
+// Font weights
+$font-weight-medium: 500;
+$font-weight-normal: 400;
+
+$border-radius: 4px;
+$border-width: 1px;
+
+$container-max-width: 400px;
+
+$transition-speed: 0.2s;
